@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"  crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Crud Registro de Alumno</title>
+</head>
+
+ <!-- Firebase App ( Firebase SDK) -->
+ <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+ <!-- Firebase Firestore -->
+ <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+ <!--Configuracion de Firebase dada por el mismo-->
+ <script>
+     const firebaseConfig = {
+    apiKey: "AIzaSyBMGwVloD9m7z5eeBSI21lTFQk7n_TqECg",
+    authDomain: "alumnos-5fcc2.firebaseapp.com",
+    projectId: "alumnos-5fcc2",
+    storageBucket: "alumnos-5fcc2.firebasestorage.app",
+    messagingSenderId: "166327138717",
+    appId: "1:166327138717:web:1370f81d45578cd5225774",
+    measurementId: "G-VSHD7NRYFV"
+  };
+    //instancia de base de datos
+     firebase.initializeApp(firebaseConfig);
+     const db = firebase.firestore();
+
+ </script>
+<body>
+    <video autoplay muted loop id="video">
+        <source src="assets/img/15157535-uhd_3840_2160_25fps.mp4" type="video/mp4">
+        
+      </video>
+
+    <div class="crud-container">
+        <h1>Ingrese nuevo alumno</h1>
+
+        <form id="crud-form">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" placeholder="Ingresa tu Nombre">
+
+        <label for="age">Edad:</label>
+        <input type="text" id="age" name="age" placeholder="Ingresa tu Edad">
+
+        <label for="grade">Curso/grado:</label>
+        <input type="text" id="grade" name="grade" placeholder="Ingresa tu Curso/Grado">
+
+        <label for="section">Seccion:</label>
+        <input type="text" id="section" name="section" placeholder="Ingresa la Seccion">
+
+        <label for="email">Correo/Email</label>
+        <input type="text" id="email" name="email" placeholder="Ingresa tu correo/email">
+
+        <label for="">Promedio</label>
+        <input type="text" id="average" name="average" placeholder="Ingresa tu promedio">
+
+        <button style="background-color: green;" type="submit">Guardar <i class="fas fa-save"></i></button>
+        <button id="cancel" style="background-color: rgb(255, 0, 13);" type="button"><i class="fas fa-cancel"></i>Cancelar</button>
+        
+        </form>
+
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Curso/grado</th>
+                    <th>Seccion</th>
+                    <th>Correo/Email</th>
+                    <th>Promedio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="table-data-alumno">
+
+            </tbody>
+        </table>
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
